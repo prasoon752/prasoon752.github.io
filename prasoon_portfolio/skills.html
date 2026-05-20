@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Prasoon Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"]{--bg:#07090f;--bg2:#0c1018;--bg3:#111827;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--text:#e2e8f8;--text2:#7d8ca3;--text3:#3d4f6a;--accent:#6366f1;--accent2:#818cf8;--green:#10b981;--green2:#34d399;--red:#f43f5e;--yellow:#f59e0b;--cyan:#06b6d4;--card:#0c1018;--nav:rgba(7,9,15,0.94);}
+:root[data-theme="light"]{--bg:#f5f7ff;--bg2:#eef1ff;--bg3:#e4e8f8;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent:#6366f1;--accent2:#4f46e5;--green:#059669;--green2:#10b981;--red:#e11d48;--yellow:#d97706;--cyan:#0891b2;--card:#ffffff;--nav:rgba(245,247,255,0.95);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;overflow-x:hidden;transition:background 0.35s,color 0.35s;}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;}.logo span{color:var(--accent);}
+.links{display:flex;align-items:center;gap:2px;}
+.links a{color:var(--text2);text-decoration:none;font-size:0.67rem;padding:5px 10px;border-radius:6px;transition:all 0.2s;border:1px solid transparent;}
+.links a:hover,.links a.active{color:var(--accent);background:rgba(99,102,241,0.08);border-color:rgba(99,102,241,0.18);}
+.nav-r{display:flex;align-items:center;gap:8px;}
+.tbtn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.hire{background:var(--accent);color:#fff;text-decoration:none;font-size:0.68rem;font-family:'JetBrains Mono',monospace;padding:7px 16px;border-radius:7px;transition:all 0.2s;}
+.hire:hover{background:var(--accent2);}
+main{padding:100px 48px 80px;max-width:1080px;margin:0 auto;position:relative;z-index:1;}
+.sh-tag{font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.sh-tag::before{content:'//';color:var(--text3);}
+.sh-title{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;}
+.sh-sub{font-size:0.78rem;color:var(--text2);line-height:1.8;margin-bottom:48px;}
+/* SKILL GRID */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:all 0.25s;}
+.sc:hover{border-color:rgba(99,102,241,0.3);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
+.sc-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.sc-icon{font-size:1.2rem;}
+.sc-title{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;}
+.sc-cat{font-size:0.6rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{font-size:0.63rem;padding:3px 9px;border-radius:20px;font-weight:500;}
+.pp{background:rgba(99,102,241,0.1);color:var(--accent2);border:1px solid rgba(99,102,241,0.2);}
+.pg{background:rgba(16,185,129,0.1);color:var(--green2);border:1px solid rgba(16,185,129,0.2);}
+.py{background:rgba(245,158,11,0.1);color:var(--yellow);border:1px solid rgba(245,158,11,0.2);}
+.pr{background:rgba(244,63,94,0.1);color:var(--red);border:1px solid rgba(244,63,94,0.2);}
+.pc{background:rgba(6,182,212,0.1);color:var(--cyan);border:1px solid rgba(6,182,212,0.2);}
+/* SKILL BARS */
+.bars{display:flex;flex-direction:column;gap:14px;}
+.bar-item{}
+.bar-top{display:flex;justify-content:space-between;font-size:0.7rem;margin-bottom:6px;}
+.bar-bg{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.2s ease;}
+/* CERT */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cert{background:var(--card);border:1px solid rgba(245,158,11,0.2);border-radius:12px;padding:20px;transition:all 0.2s;}
+.cert:hover{border-color:rgba(245,158,11,0.4);transform:translateY(-2px);}
+.cert-icon{font-size:1.3rem;margin-bottom:8px;}
+.cert-title{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;margin-bottom:3px;}
+.cert-sub{font-size:0.7rem;color:var(--text2);}
+footer{border-top:1px solid var(--border);padding:26px 48px;display:flex;align-items:center;justify-content:space-between;font-size:0.63rem;color:var(--text3);position:relative;z-index:1;}
+.fa{color:var(--accent);}
+.fl{display:flex;gap:14px;}
+.fl a{color:var(--text3);text-decoration:none;transition:color 0.2s;}
+.fl a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+  <a href="index.html" class="logo">&lt;<span>PK</span> /&gt;</a>
+  <div class="links">
+    <a href="index.html">~/home</a><a href="about.html">~/about</a><a href="education.html">~/education</a>
+    <a href="experience.html">~/experience</a><a href="projects.html">~/projects</a>
+    <a href="skills.html" class="active">~/skills</a><a href="research.html">~/research</a><a href="contact.html">~/contact</a>
+  </div>
+  <div class="nav-r">
+    <button class="tbtn" id="tbtn" onclick="toggleTheme()">☀️</button>
+    <a href="contact.html" class="hire">hire me →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="sh-tag">technical expertise</div>
+  <h1 class="sh-title">Skills</h1>
+  <p class="sh-sub">Technologies and tools I work with — built through real projects, internship experience, and continuous learning.</p>
+
+  <div class="sg">
+    <div class="sc">
+      <div class="sc-hdr"><div class="sc-icon">🤖</div><div class="sc-title">ML & AI</div></div>
+      <div class="sc-cat">// machine learning</div>
+      <div class="pills">
+        <span class="pill pp">Python</span><span class="pill pp">TensorFlow</span><span class="pill pp">Keras</span>
+        <span class="pill pp">SHAP</span><span class="pill pp">scikit-learn</span><span class="pill pp">Pandas</span>
+        <span class="pill pp">NumPy</span><span class="pill pp">Deep Learning</span><span class="pill pp">XGBoost</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><div class="sc-icon">⚙️</div><div class="sc-title">Backend</div></div>
+      <div class="sc-cat">// server & api</div>
+      <div class="pills">
+        <span class="pill pg">Flask</span><span class="pill pg">Node.js</span><span class="pill pg">Express.js</span>
+        <span class="pill pg">REST API</span><span class="pill pg">Gunicorn</span><span class="pill pg">Python</span>
+        <span class="pill pg">JWT Auth</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><div class="sc-icon">🎨</div><div class="sc-title">Frontend</div></div>
+      <div class="sc-cat">// ui & web</div>
+      <div class="pills">
+        <span class="pill py">React.js</span><span class="pill py">HTML5</span><span class="pill py">CSS3</span>
+        <span class="pill py">JavaScript</span><span class="pill py">Fetch API</span><span class="pill py">Responsive</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><div class="sc-icon">🗄️</div><div class="sc-title">Databases</div></div>
+      <div class="sc-cat">// data storage</div>
+      <div class="pills">
+        <span class="pill pr">MongoDB</span><span class="pill pr">MySQL</span><span class="pill pr">SQL</span>
+        <span class="pill pr">MySQL Workbench</span><span class="pill pr">Mongoose</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><div class="sc-icon">🛠️</div><div class="sc-title">DevOps & Tools</div></div>
+      <div class="sc-cat">// deployment & tools</div>
+      <div class="pills">
+        <span class="pill pc">Git</span><span class="pill pc">GitHub</span><span class="pill pc">Render.com</span>
+        <span class="pill pc">Netlify</span><span class="pill pc">VS Code</span><span class="pill pc">IntelliJ</span>
+        <span class="pill pc">Postman</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-hdr"><div class="sc-icon">💡</div><div class="sc-title">CS Fundamentals</div></div>
+      <div class="sc-cat">// core concepts</div>
+      <div class="pills">
+        <span class="pill pp">DSA</span><span class="pill pp">OOP</span><span class="pill pp">DBMS</span>
+        <span class="pill pp">OS</span><span class="pill pp">Computer Networks</span>
+        <span class="pill pp">Active Directory</span><span class="pill pp">DNS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill proficiency bars -->
+  <div class="sh-tag" style="margin-bottom:20px;">proficiency levels</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;">
+    <div class="bars">
+      <div class="bar-item"><div class="bar-top"><span>Python</span><span style="color:var(--accent2)">90%</span></div><div class="bar-bg"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,var(--accent),var(--cyan));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>Flask / REST API</span><span style="color:var(--accent2)">85%</span></div><div class="bar-bg"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,var(--accent),var(--cyan));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>React.js</span><span style="color:var(--accent2)">80%</span></div><div class="bar-bg"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,var(--green),var(--cyan));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>Node.js / Express</span><span style="color:var(--accent2)">80%</span></div><div class="bar-bg"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,var(--green),var(--cyan));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>TensorFlow / Keras</span><span style="color:var(--accent2)">82%</span></div><div class="bar-bg"><div class="bar-fill" style="width:82%;background:linear-gradient(90deg,var(--red),var(--yellow));"></div></div></div>
+    </div>
+    <div class="bars">
+      <div class="bar-item"><div class="bar-top"><span>MySQL / SQL</span><span style="color:var(--accent2)">85%</span></div><div class="bar-bg"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,var(--yellow),var(--red));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>MongoDB</span><span style="color:var(--accent2)">78%</span></div><div class="bar-bg"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,var(--green),var(--cyan));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>SHAP / XAI</span><span style="color:var(--accent2)">80%</span></div><div class="bar-bg"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,var(--accent),var(--cyan));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>Git / GitHub</span><span style="color:var(--accent2)">85%</span></div><div class="bar-bg"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,var(--yellow),var(--red));"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span>JavaScript</span><span style="color:var(--accent2)">78%</span></div><div class="bar-bg"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,var(--yellow),var(--red));"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div class="sh-tag" style="margin-bottom:20px;">certifications</div>
+  <div class="cert-grid">
+    <div class="cert">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-title">PL/SQL — Oracle</div>
+      <div class="cert-sub">Oracle Certified · 2023 · Database Programming</div>
+    </div>
+    <div class="cert">
+      <div class="cert-icon">📜</div>
+      <div class="cert-title">Full-Stack Internship</div>
+      <div class="cert-sub">Three Sphere Overseas LLP · March – May 2026</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 <span class="fa">Prasoon Kumar</span> · Galgotias University</span>
+  <div class="fl"><a href="mailto:prasoonkumar030@gmail.com">Email</a><a href="https://github.com/prasoon752" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/prasoon-kumar-89aa02322/" target="_blank">LinkedIn</a></div>
+</footer>
+<script>
+function toggleTheme(){const h=document.documentElement,b=document.getElementById('tbtn');const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');b.textContent=d?'🌙':'☀️';localStorage.setItem('pk-theme',d?'light':'dark');}
+const sv=localStorage.getItem('pk-theme')||'dark';document.documentElement.setAttribute('data-theme',sv);document.getElementById('tbtn').textContent=sv==='dark'?'☀️':'🌙';
+</script>
+</body>
+</html>

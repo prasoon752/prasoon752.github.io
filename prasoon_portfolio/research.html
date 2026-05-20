@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research — Prasoon Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"]{--bg:#07090f;--bg2:#0c1018;--bg3:#111827;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--text:#e2e8f8;--text2:#7d8ca3;--text3:#3d4f6a;--accent:#6366f1;--accent2:#818cf8;--green:#10b981;--green2:#34d399;--red:#f43f5e;--yellow:#f59e0b;--cyan:#06b6d4;--card:#0c1018;--nav:rgba(7,9,15,0.94);}
+:root[data-theme="light"]{--bg:#f5f7ff;--bg2:#eef1ff;--bg3:#e4e8f8;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent:#6366f1;--accent2:#4f46e5;--green:#059669;--green2:#10b981;--red:#e11d48;--yellow:#d97706;--cyan:#0891b2;--card:#ffffff;--nav:rgba(245,247,255,0.95);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;overflow-x:hidden;transition:background 0.35s,color 0.35s;}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;}.logo span{color:var(--accent);}
+.links{display:flex;align-items:center;gap:2px;}
+.links a{color:var(--text2);text-decoration:none;font-size:0.67rem;padding:5px 10px;border-radius:6px;transition:all 0.2s;border:1px solid transparent;}
+.links a:hover,.links a.active{color:var(--accent);background:rgba(99,102,241,0.08);border-color:rgba(99,102,241,0.18);}
+.nav-r{display:flex;align-items:center;gap:8px;}
+.tbtn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.hire{background:var(--accent);color:#fff;text-decoration:none;font-size:0.68rem;font-family:'JetBrains Mono',monospace;padding:7px 16px;border-radius:7px;transition:all 0.2s;}
+.hire:hover{background:var(--accent2);}
+main{padding:100px 48px 80px;max-width:1080px;margin:0 auto;position:relative;z-index:1;}
+.sh-tag{font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.sh-tag::before{content:'//';color:var(--text3);}
+.sh-title{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;}
+.sh-sub{font-size:0.78rem;color:var(--text2);line-height:1.8;margin-bottom:48px;}
+/* BIG PAPER CARD */
+.paper-card{background:var(--card);border:1px solid rgba(99,102,241,0.25);border-radius:20px;overflow:hidden;margin-bottom:32px;position:relative;}
+.paper-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--cyan),var(--green));}
+.paper-hero{padding:36px;background:linear-gradient(135deg,rgba(99,102,241,0.06),rgba(6,182,212,0.03));}
+.paper-status{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:var(--green2);font-size:0.62rem;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:18px;letter-spacing:0.06em;text-transform:uppercase;}
+.ps-dot{width:6px;height:6px;border-radius:50%;background:var(--green2);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.paper-title{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin-bottom:14px;}
+.paper-authors{font-size:0.75rem;color:var(--text2);margin-bottom:20px;}
+.paper-authors span{color:var(--accent2);font-weight:500;}
+.paper-meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.pm{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.pm-l{font-size:0.58rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;}
+.pm-v{font-size:0.82rem;font-weight:500;color:var(--text);}
+.pm-v.acc{color:var(--accent2);}
+.paper-body{padding:28px 36px 36px;}
+.pb-section{margin-bottom:28px;}
+.pb-title{font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;font-weight:600;}
+.pb-content{font-size:0.78rem;color:var(--text2);line-height:1.85;}
+.pb-points{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.pb-points li{display:flex;align-items:flex-start;gap:9px;font-size:0.76rem;color:var(--text2);line-height:1.7;}
+.pb-points li::before{content:'▸';color:var(--accent);flex-shrink:0;margin-top:2px;}
+/* CONFERENCE CARD */
+.conf-card{background:var(--card);border:1px solid rgba(6,182,212,0.2);border-radius:16px;padding:28px;margin-bottom:28px;}
+.conf-logos{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+.conf-logo-badge{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;font-size:0.68rem;color:var(--text2);font-weight:500;}
+.conf-logo-badge span{color:var(--accent2);}
+.conf-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.cd{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.cd-l{font-size:0.58rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;}
+.cd-v{font-size:0.8rem;font-weight:500;color:var(--text);}
+/* PILLS */
+.pills{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{font-size:0.63rem;padding:3px 9px;border-radius:20px;font-weight:500;}
+.pp{background:rgba(99,102,241,0.1);color:var(--accent2);border:1px solid rgba(99,102,241,0.2);}
+.pg{background:rgba(16,185,129,0.1);color:var(--green2);border:1px solid rgba(16,185,129,0.2);}
+.pc{background:rgba(6,182,212,0.1);color:var(--cyan);border:1px solid rgba(6,182,212,0.2);}
+.py{background:rgba(245,158,11,0.1);color:var(--yellow);border:1px solid rgba(245,158,11,0.2);}
+footer{border-top:1px solid var(--border);padding:26px 48px;display:flex;align-items:center;justify-content:space-between;font-size:0.63rem;color:var(--text3);position:relative;z-index:1;}
+.fa{color:var(--accent);}.fl{display:flex;gap:14px;}.fl a{color:var(--text3);text-decoration:none;transition:color 0.2s;}.fl a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+  <a href="index.html" class="logo">&lt;<span>PK</span> /&gt;</a>
+  <div class="links">
+    <a href="index.html">~/home</a><a href="about.html">~/about</a><a href="education.html">~/education</a>
+    <a href="experience.html">~/experience</a><a href="projects.html">~/projects</a>
+    <a href="skills.html">~/skills</a><a href="research.html" class="active">~/research</a><a href="contact.html">~/contact</a>
+  </div>
+  <div class="nav-r">
+    <button class="tbtn" id="tbtn" onclick="toggleTheme()">☀️</button>
+    <a href="contact.html" class="hire">hire me →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="sh-tag">publications</div>
+  <h1 class="sh-title">Research</h1>
+  <p class="sh-sub">Accepted research paper at an international Scopus-indexed conference jointly organised with IIT Guwahati — presented as oral presentation at Manipal University Jaipur, July 2026.</p>
+
+  <div class="paper-card">
+    <div class="paper-hero">
+      <div class="paper-status"><div class="ps-dot"></div>Accepted · Oral Presentation</div>
+      <div class="paper-title">Prognostic Prediction of Cardiovascular<br>Disease Using Deep Learning</div>
+      <div class="paper-authors">Authors: Aniket Kumar Singh, <span>Prasoon Kumar</span>, Ankit Verma</div>
+      <div class="paper-meta-grid">
+        <div class="pm"><div class="pm-l">Paper ID</div><div class="pm-v acc">26ACIFFS-OP-112</div></div>
+        <div class="pm"><div class="pm-l">Accepted</div><div class="pm-v">19 April 2026</div></div>
+        <div class="pm"><div class="pm-l">Indexing</div><div class="pm-v acc">Scopus Indexed</div></div>
+        <div class="pm"><div class="pm-l">Presentation</div><div class="pm-v">Oral · July 2026</div></div>
+      </div>
+    </div>
+    <div class="paper-body">
+      <div class="pb-section">
+        <div class="pb-title">// Abstract</div>
+        <p class="pb-content">This research presents a deep learning-based prognostic system for cardiovascular disease (CVD) prediction. The study develops a Deep Neural Network (DNN) trained on clinical, lifestyle, and genetic parameters to achieve 93% classification accuracy and 0.95 ROC-AUC score. The model integrates Polygenic Risk Scores (PRS), Explainable AI (SHAP), and personalised clinical recommendations — deployed as a full-stack production web application.</p>
+      </div>
+      <div class="pb-section">
+        <div class="pb-title">// Key Contributions</div>
+        <ul class="pb-points">
+          <li>Developed a DNN (64–32–16 neurons, ReLU, Adam, Dropout 0.3) achieving 93% accuracy and 0.95 ROC-AUC — outperforming Logistic Regression (85%), Random Forest (89%), and XGBoost (91%).</li>
+          <li>Integrated 14 clinical, lifestyle, and genetic features including Polygenic Risk Scores (PRS) for comprehensive risk assessment.</li>
+          <li>Applied SHAP KernelExplainer for patient-level feature importance — making the model clinically transparent and interpretable.</li>
+          <li>Deployed as a full-stack web application with real-time inference, animated ECG visualisation, and personalised clinical recommendations via Flask REST API.</li>
+        </ul>
+      </div>
+      <div class="pb-section">
+        <div class="pb-title">// Technologies Used</div>
+        <div class="pills">
+          <span class="pill pp">Python</span><span class="pill pp">TensorFlow</span><span class="pill pp">Keras</span>
+          <span class="pill pp">SHAP</span><span class="pill pp">scikit-learn</span><span class="pill pg">Flask</span>
+          <span class="pill pg">REST API</span><span class="pill py">HTML/CSS/JS</span><span class="pill pc">Deep Learning</span>
+          <span class="pill pc">Explainable AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conference Details -->
+  <div class="sh-tag" style="margin-bottom:20px;">conference details</div>
+  <div class="conf-card">
+    <div class="conf-logos">
+      <div class="conf-logo-badge">🎓 <span>Manipal University Jaipur</span></div>
+      <div class="conf-logo-badge">🔬 <span>IIT Guwahati</span> (Co-organiser)</div>
+      <div class="conf-logo-badge">🌍 <span>NM-AIST Tanzania</span></div>
+      <div class="conf-logo-badge">📐 <span>African Mathematical Union</span></div>
+    </div>
+    <div class="conf-details">
+      <div class="cd"><div class="cd-l">Conference</div><div class="cd-v">ACIFFS-2026</div></div>
+      <div class="cd"><div class="cd-l">Full Name</div><div class="cd-v">Advances in Computational Intelligence for Fluid & Fuzzy Systems</div></div>
+      <div class="cd"><div class="cd-l">Dates</div><div class="cd-v" style="color:var(--accent2)">July 29–31, 2026</div></div>
+      <div class="cd"><div class="cd-l">Venue</div><div class="cd-v">Manipal University Jaipur, India</div></div>
+      <div class="cd"><div class="cd-l">Indexing</div><div class="cd-v" style="color:var(--green2)">Scopus Indexed ✓</div></div>
+      <div class="cd"><div class="cd-l">Type</div><div class="cd-v">Oral Presentation</div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 <span class="fa">Prasoon Kumar</span> · Galgotias University</span>
+  <div class="fl"><a href="mailto:prasoonkumar030@gmail.com">Email</a><a href="https://github.com/prasoon752" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/prasoon-kumar-89aa02322/" target="_blank">LinkedIn</a></div>
+</footer>
+<script>
+function toggleTheme(){const h=document.documentElement,b=document.getElementById('tbtn');const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');b.textContent=d?'🌙':'☀️';localStorage.setItem('pk-theme',d?'light':'dark');}
+const sv=localStorage.getItem('pk-theme')||'dark';document.documentElement.setAttribute('data-theme',sv);document.getElementById('tbtn').textContent=sv==='dark'?'☀️':'🌙';
+</script>
+</body>
+</html>

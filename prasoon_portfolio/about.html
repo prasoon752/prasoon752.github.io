@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Prasoon Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"]{--bg:#07090f;--bg2:#0c1018;--bg3:#111827;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--text:#e2e8f8;--text2:#7d8ca3;--text3:#3d4f6a;--accent:#6366f1;--accent2:#818cf8;--green:#10b981;--green2:#34d399;--red:#f43f5e;--yellow:#f59e0b;--cyan:#06b6d4;--card:#0c1018;--nav:rgba(7,9,15,0.94);}
+:root[data-theme="light"]{--bg:#f5f7ff;--bg2:#eef1ff;--bg3:#e4e8f8;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent:#6366f1;--accent2:#4f46e5;--green:#059669;--green2:#10b981;--red:#e11d48;--yellow:#d97706;--cyan:#0891b2;--card:#ffffff;--nav:rgba(245,247,255,0.95);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;overflow-x:hidden;transition:background 0.35s,color 0.35s;}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;}.logo span{color:var(--accent);}
+.links{display:flex;align-items:center;gap:2px;}
+.links a{color:var(--text2);text-decoration:none;font-size:0.67rem;padding:5px 10px;border-radius:6px;transition:all 0.2s;border:1px solid transparent;}
+.links a:hover,.links a.active{color:var(--accent);background:rgba(99,102,241,0.08);border-color:rgba(99,102,241,0.18);}
+.nav-r{display:flex;align-items:center;gap:8px;}
+.tbtn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.hire{background:var(--accent);color:#fff;text-decoration:none;font-size:0.68rem;font-family:'JetBrains Mono',monospace;padding:7px 16px;border-radius:7px;transition:all 0.2s;}
+.hire:hover{background:var(--accent2);}
+main{padding:100px 48px 80px;max-width:1080px;margin:0 auto;position:relative;z-index:1;}
+.sh-tag{font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.sh-tag::before{content:'//';color:var(--text3);}
+.sh-title{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:-0.04em;margin-bottom:8px;}
+.sh-sub{font-size:0.78rem;color:var(--text2);line-height:1.8;margin-bottom:48px;}
+/* About Grid */
+.ag{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start;margin-bottom:48px;}
+.photo-col{position:sticky;top:80px;}
+.photo-wrap{border-radius:16px;overflow:hidden;border:2px solid rgba(99,102,241,0.2);margin-bottom:16px;}
+.photo-wrap img{width:100%;display:block;object-fit:cover;height:340px;transition:transform 0.4s;}
+.photo-wrap:hover img{transform:scale(1.04);}
+.quick-info{display:flex;flex-direction:column;gap:8px;}
+.qi{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:0.7rem;}
+.qi-icon{font-size:0.9rem;}
+.qi-label{color:var(--text3);font-size:0.6rem;margin-bottom:1px;}
+.qi-val{color:var(--text);font-size:0.72rem;}
+.about-content{}
+.about-para{font-size:0.78rem;color:var(--text2);line-height:1.9;margin-bottom:18px;}
+.about-para strong{color:var(--accent2);}
+.highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0;}
+.hl{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:all 0.2s;}
+.hl:hover{border-color:rgba(99,102,241,0.3);transform:translateY(-2px);}
+.hl-icon{font-size:1.2rem;margin-bottom:8px;}
+.hl-t{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;margin-bottom:4px;}
+.hl-d{font-size:0.7rem;color:var(--text2);line-height:1.65;}
+/* Interests */
+.int-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.int-tag{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:6px 14px;font-size:0.68rem;color:var(--text2);transition:all 0.2s;}
+.int-tag:hover{border-color:var(--accent);color:var(--accent);}
+footer{border-top:1px solid var(--border);padding:26px 48px;display:flex;align-items:center;justify-content:space-between;font-size:0.63rem;color:var(--text3);position:relative;z-index:1;}
+.fa{color:var(--accent);}.fl{display:flex;gap:14px;}.fl a{color:var(--text3);text-decoration:none;transition:color 0.2s;}.fl a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+  <a href="index.html" class="logo">&lt;<span>PK</span> /&gt;</a>
+  <div class="links">
+    <a href="index.html">~/home</a><a href="about.html" class="active">~/about</a><a href="education.html">~/education</a>
+    <a href="experience.html">~/experience</a><a href="projects.html">~/projects</a>
+    <a href="skills.html">~/skills</a><a href="research.html">~/research</a><a href="contact.html">~/contact</a>
+  </div>
+  <div class="nav-r">
+    <button class="tbtn" id="tbtn" onclick="toggleTheme()">☀️</button>
+    <a href="contact.html" class="hire">hire me →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="sh-tag">who am i</div>
+  <h1 class="sh-title">About Me</h1>
+  <p class="sh-sub">A developer, researcher, and problem-solver from Deoghar, Jharkhand — currently based in Greater Noida.</p>
+
+  <div class="ag">
+    <div class="photo-col">
+      <div class="photo-wrap">
+        <img src="prasoon.jpg" alt="Prasoon Kumar">
+      </div>
+      <div class="quick-info">
+        <div class="qi"><div class="qi-icon">📍</div><div><div class="qi-label">Location</div><div class="qi-val">Greater Noida, UP, India</div></div></div>
+        <div class="qi"><div class="qi-icon">🎓</div><div><div class="qi-label">University</div><div class="qi-val">Galgotias University</div></div></div>
+        <div class="qi"><div class="qi-icon">📧</div><div><div class="qi-label">Email</div><div class="qi-val">prasoonkumar030@gmail.com</div></div></div>
+        <div class="qi"><div class="qi-icon">📱</div><div><div class="qi-label">Phone</div><div class="qi-val">+91-6299730974</div></div></div>
+        <div class="qi"><div class="qi-icon">💼</div><div><div class="qi-label">Status</div><div class="qi-val" style="color:var(--green2)">Open to Work ✓</div></div></div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <p class="about-para">Hi! I'm <strong>Prasoon Kumar</strong> — a final year B.Tech Computer Science student at Galgotias University, Greater Noida. I'm originally from Deoghar, Jharkhand, and I've been building software for the past 3 years.</p>
+
+      <p class="about-para">I started my journey learning the basics of programming in school, and gradually moved into full-stack web development and machine learning. What excites me most is building things that solve real problems — not just writing code for the sake of it.</p>
+
+      <p class="about-para">My biggest project so far is <strong>CardioPredict AI</strong> — a cardiovascular disease prediction system using a Deep Neural Network (93% accuracy) with SHAP explainability. This project was accepted for oral presentation at <strong>ACIFFS-2026</strong>, a Scopus-indexed international conference jointly organised with IIT Guwahati.</p>
+
+      <p class="about-para">I completed a 2-month on-site internship at <strong>Three Sphere Overseas LLP</strong> as a Full-Stack Development Intern, where I worked on real production applications for the Cloud Operations team using React.js, Node.js, Express.js and MongoDB.</p>
+
+      <p class="about-para">I believe in learning in public, shipping real projects, and growing with every line of code. I'm currently looking for <strong>full-time opportunities</strong> in Full-Stack Development or ML Engineering where I can contribute meaningfully from day one.</p>
+
+      <div class="highlights">
+        <div class="hl"><div class="hl-icon">🫀</div><div class="hl-t">CardioPredict AI</div><div class="hl-d">93% DNN accuracy · SHAP explainability · Accepted at Scopus-indexed conference</div></div>
+        <div class="hl"><div class="hl-icon">💼</div><div class="hl-t">Industry Internship</div><div class="hl-d">2 months on-site · React + Node + MongoDB · Cloud Operations team</div></div>
+        <div class="hl"><div class="hl-icon">📄</div><div class="hl-t">Published Researcher</div><div class="hl-d">ACIFFS-2026 · IIT Guwahati co-organised · Scopus Indexed</div></div>
+        <div class="hl"><div class="hl-icon">🏆</div><div class="hl-t">Oracle Certified</div><div class="hl-d">PL/SQL certification from Oracle · 2023</div></div>
+      </div>
+
+      <div class="sh-tag" style="margin-bottom:14px;">interests & hobbies</div>
+      <div class="int-grid">
+        <span class="int-tag">🤖 Machine Learning</span>
+        <span class="int-tag">🌐 Web Development</span>
+        <span class="int-tag">📊 Data Science</span>
+        <span class="int-tag">🔬 Research</span>
+        <span class="int-tag">🏔️ Travelling</span>
+        <span class="int-tag">📚 Reading Tech Blogs</span>
+        <span class="int-tag">💡 Open Source</span>
+        <span class="int-tag">🎮 Gaming</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 <span class="fa">Prasoon Kumar</span> · Galgotias University</span>
+  <div class="fl"><a href="mailto:prasoonkumar030@gmail.com">Email</a><a href="https://github.com/prasoon752" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/prasoon-kumar-89aa02322/" target="_blank">LinkedIn</a></div>
+</footer>
+<script>
+function toggleTheme(){const h=document.documentElement,b=document.getElementById('tbtn');const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');b.textContent=d?'🌙':'☀️';localStorage.setItem('pk-theme',d?'light':'dark');}
+const sv=localStorage.getItem('pk-theme')||'dark';document.documentElement.setAttribute('data-theme',sv);document.getElementById('tbtn').textContent=sv==='dark'?'☀️':'🌙';
+</script>
+</body>
+</html>
